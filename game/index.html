@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kowloon City Sky Courier 九龍城天空郵差</title>
+<style>
+  html,body{margin:0;height:100%;background:#171008;overflow:hidden;font-family:ui-monospace,Menlo,Consolas,monospace}
+  #wrap{height:100%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b1a0c,#120b05 72%)}
+  canvas{width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9;display:block;box-shadow:0 0 60px #000;touch-action:none;cursor:crosshair}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720" aria-label="Kowloon City Sky Courier flight game"></canvas></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
