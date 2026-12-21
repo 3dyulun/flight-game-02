@@ -19,6 +19,12 @@ exactly 20 seconds you chain glowing orbs. Every unbroken collect raises the
 chain multiplier, so longer chains pay far more. Missing an orb, touching a
 red glitch orb or hitting an obstacle resets the chain with no heart loss.
 
+V2 polish makes the first flight friendlier and richer, a bigger plane,
+bigger gates and pathway dots, a gentler opening speed, more mail and star
+rewards, fewer hazards, denser ASCII towers and signs, and a longer tutorial.
+The Matrix chain keeps its high-rises, obstacles and clear pathway, with
+larger orbs and a more forgiving collect line.
+
 ## Controls
 
 Hold to climb and release to glide, drag to steer, arrow keys and WASD

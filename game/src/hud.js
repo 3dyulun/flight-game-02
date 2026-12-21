@@ -60,10 +60,10 @@ export function drawHud(ctx, state) {
     panel(ctx, W / 2 - 330, 118, 660, 64, 0.8);
     text(ctx, state.banner, W / 2, 160, 34, PALETTE.amber, 'center');
   }
-  if (state.dist < 560 && state.mode === 'city') {
-    panel(ctx, W / 2 - 390, H - 178, 780, 66, 0.78);
-    text(ctx, 'HOLD to climb, release to glide, or drag to steer through the gates', W / 2, H - 138, 21, PALETTE.ivory, 'center');
-    text(ctx, 'Golden ring opens the Matrix orb chain', W / 2, H - 112, 19, '#ffd24d', 'center');
+  if (state.dist < 720 && state.mode === 'city') {
+    panel(ctx, W / 2 - 420, H - 184, 840, 72, 0.82);
+    text(ctx, 'HOLD to climb, release to glide, drag to steer, follow the gold dots', W / 2, H - 140, 22, PALETTE.ivory, 'center');
+    text(ctx, 'Thread the big gates for combo and fever, golden ring opens Matrix', W / 2, H - 112, 20, '#ffd24d', 'center');
   }
   if (state.speechT > 0) {
     const left = state.speechSide < 0;

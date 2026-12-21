@@ -13,7 +13,7 @@ const CHEERS = ['Cat: gate clear!', 'Shark: nice line!', 'Cat: mail is safe!', '
 
 function freshState() {
   return {
-    mode: 'city', time: 0, dist: 0, speed: 24, score: 0, hearts: 3,
+    mode: 'city', time: 0, dist: 0, speed: 21, score: 0, hearts: 3,
     plane: { y: 0, ty: 0, pitch: 0, trim: 0 },
     combo: 0, bestCombo: 0, fever: 0, feverT: 0, gatesHit: 0, letters: 0,
     route: buildRoute(), orbs: [], obstacles: [], matrixDist: 0, matrixT: 0,
@@ -61,12 +61,12 @@ function crossCity(prev, now) {
   for (const gate of state.route.gates) {
     if (gate.hit === null && prev < gate.dist && now >= gate.dist) {
       const d = Math.abs(state.plane.y - gate.y);
-      if (d < 0.54) {
+      if (d < 0.62) {
         gate.hit = true; state.gatesHit++; state.combo++;
         state.bestCombo = Math.max(state.bestCombo, state.combo);
-        state.fever = Math.min(100, state.fever + 24);
-        addScore(100); floater(`+100 GATE x${state.combo}`); beep(720);
-        if (state.combo === 3) say(CHEERS[0]);
+        state.fever = Math.min(100, state.fever + 28);
+        addScore(120); floater(`+120 GATE x${state.combo}`); beep(720);
+        if (state.combo === 1 || state.combo === 3) say(CHEERS[state.combo === 1 ? 0 : 1]);
         if (state.fever >= 100 && state.feverT <= 0) { state.feverT = 10; banner('FEVER, DOUBLE POINTS'); say('Shark: fever!'); }
       } else {
         gate.hit = false; state.combo = 0; floater('MISS', '#ff8f8f'); beep(180, 0.12, 'sawtooth', 0.03);
@@ -76,14 +76,14 @@ function crossCity(prev, now) {
   for (const ring of state.route.rings) {
     if (!ring.used && prev < ring.dist && now >= ring.dist) {
       ring.used = true;
-      if (Math.abs(state.plane.y - ring.y) < 0.68) enterMatrix();
+      if (Math.abs(state.plane.y - ring.y) < 0.76) enterMatrix();
     }
   }
   for (const letter of state.route.letters) {
     if (!letter.taken && prev < letter.dist && now >= letter.dist &&
-        Math.abs(state.plane.y - letter.y) < 0.4) {
-      letter.taken = true; state.letters++; addScore(250);
-      floater(letter.star ? '+250 STAR MAIL' : '+250 MAIL');
+        Math.abs(state.plane.y - letter.y) < 0.48) {
+      letter.taken = true; state.letters++; addScore(300);
+      floater(letter.star ? '+300 STAR MAIL' : '+300 MAIL');
       if (letter.star && state.hearts < 3) { state.hearts++; floater('+1 HEART', '#ff8fb5'); }
       beep(980);
     }
@@ -92,11 +92,11 @@ function crossCity(prev, now) {
     if (!hz.done && prev < hz.dist && now >= hz.dist) {
       hz.done = true;
       const d = Math.abs(state.plane.y - hz.y);
-      if (d < 0.26 && state.invuln <= 0) {
+      if (d < 0.22 && state.invuln <= 0) {
         state.hearts--; state.invuln = 1.6; state.slow = 1.1; state.combo = 0;
         floater('CLIPPED IT', '#ff4b4b'); say('Cat: ouch, steady!'); beep(140, 0.2, 'sawtooth', 0.05);
         if (state.hearts <= 0) endRun(false);
-      } else if (d < 0.48) { addScore(50); floater('+50 CLOSE'); }
+      } else if (d < 0.52) { addScore(75); floater('+75 CLOSE'); }
     }
   }
 }
@@ -107,11 +107,11 @@ function crossMatrix(prev, now) {
     const d = Math.abs(state.plane.y - orb.y);
     if (orb.glitch) {
       orb.passed = true;
-      if (d < 0.3) { state.chain = 0; floater('GLITCH, CHAIN LOST', '#ff4b4b'); beep(160, 0.16, 'square', 0.04); }
-    } else if (d < 0.44) {
+      if (d < 0.26) { state.chain = 0; floater('GLITCH, CHAIN LOST', '#ff4b4b'); beep(160, 0.16, 'square', 0.04); }
+    } else if (d < 0.52) {
       orb.taken = true; state.chain++;
       state.bestChain = Math.max(state.bestChain, state.chain);
-      addScore(50 * state.chain); floater(`+${50 * state.chain} CHAIN x${state.chain}`, '#7dff9a');
+      addScore(60 * state.chain); floater(`+${60 * state.chain} CHAIN x${state.chain}`, '#7dff9a');
       beep(620 + state.chain * 45, 0.08, 'square', 0.035);
     } else {
       orb.passed = true;
@@ -123,7 +123,7 @@ function crossMatrix(prev, now) {
     if (ob.done || !(prev < ob.dist && now >= ob.dist)) continue;
     ob.done = true;
     const d = Math.abs(state.plane.y - ob.y);
-    if (d < 0.3) {
+    if (d < 0.26) {
       state.chain = 0; state.slow = 1.2; floater('OBSTACLE, CHAIN LOST', '#ff4b4b'); beep(150, 0.18, 'sawtooth', 0.04);
     } else if (d < 0.52) floater('CLOSE DODGE', '#7dff9a');
   }
@@ -153,11 +153,11 @@ export function update(dt) {
   if (input.dragging) {
     // ty follows the pointer directly.
   } else if (keys.up || input.holding) {
-    p.ty -= dt * 1.45;
+    p.ty -= dt * 1.55;
   } else if (keys.down) {
     p.ty += dt * 1.6;
   } else if (!input.autopilot) {
-    p.ty += dt * 0.52;
+    p.ty += dt * 0.42;
   }
   if (keys.left) p.trim = clamp(p.trim - dt * 1.6, -1, 1);
   if (keys.right) p.trim = clamp(p.trim + dt * 1.6, -1, 1);
@@ -168,11 +168,11 @@ export function update(dt) {
 
   const stage = Math.min(3, Math.floor(state.dist / 500));
   if (stage !== state.stage && state.mode === 'city') { state.stage = stage; banner(STAGES[stage].toUpperCase()); }
-  state.speed = (25 + stage * 3.2) * (1 + state.plane.trim * 0.18) * (state.slow > 0 ? 0.55 : 1);
+  state.speed = (22 + stage * 2.6) * (1 + state.plane.trim * 0.18) * (state.slow > 0 ? 0.55 : 1);
 
   if (state.mode === 'matrix') {
     const prev = state.matrixDist;
-    state.matrixDist += (state.speed + 14) * dt;
+    state.matrixDist += (state.speed + 11) * dt;
     state.matrixT -= dt;
     crossMatrix(prev, state.matrixDist);
     if (state.matrixT <= 0) exitMatrix();
@@ -192,8 +192,8 @@ function draw() {
   const py = screenY(state.plane.y);
   const blink = state.invuln > 0 && Math.sin(state.time * 24) > 0;
   if (!blink) {
-    if (state.mode === 'matrix') drawCharacterCraft(ctx, px, py, 10, state.plane.pitch, state.time);
-    else drawPixelPlane(ctx, px, py, 10.4, state.plane.pitch, state.feverT > 0, state.time);
+    if (state.mode === 'matrix') drawCharacterCraft(ctx, px, py, 11, state.plane.pitch, state.time);
+    else drawPixelPlane(ctx, px, py, 11.6, state.plane.pitch, state.feverT > 0, state.time);
   }
   drawHud(ctx, state);
   if (state.mode === 'win' || state.mode === 'over') drawEnd(ctx, state);
