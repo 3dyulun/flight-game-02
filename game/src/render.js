@@ -35,7 +35,7 @@ function drawSky(ctx, state) {
     glyph(ctx, i % 3 ? 'o' : '*', moonX + Math.cos(a) * r, 112 + Math.sin(a) * r * 0.8, 15, PALETTE.amber, 0.5, i, state.time, 2);
   }
   // Drifting cloud and star glyphs.
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 320; i++) {
     const x = ((hash(i * 3) * 1600 - state.dist * (2 + hash(i) * 3)) % 1400 + 1400) % 1400 - 60;
     const y = 40 + hash(i * 7) * H * 0.42;
     glyph(ctx, GLYPHS[i % GLYPHS.length], x, y, 11 + hash(i) * 9, PALETTE.dim, 0.16 + hash(i * 11) * 0.24, i * 0.7, state.time, 3);
@@ -122,15 +122,15 @@ function drawPathway(ctx, points) {
   if (points.length < 2) return;
   ctx.save();
   ctx.fillStyle = PALETTE.amber;
-  ctx.shadowColor = PALETTE.amber; ctx.shadowBlur = 13;
+  ctx.shadowColor = PALETTE.amber; ctx.shadowBlur = 16;
   for (let s = 0; s < points.length - 1; s++) {
     const a = points[s], b = points[s + 1];
-    const steps = Math.max(2, Math.floor(Math.hypot(b.x - a.x, b.y - a.y) / 25));
+    const steps = Math.max(2, Math.floor(Math.hypot(b.x - a.x, b.y - a.y) / 21));
     for (let i = 1; i < steps; i++) {
       const t = i / steps;
       ctx.globalAlpha = 0.92;
       ctx.beginPath();
-      ctx.arc(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * -8, 5.6, 0, Math.PI * 2);
+      ctx.arc(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * -8, 6.6, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -140,10 +140,10 @@ function drawPathway(ctx, points) {
 function drawGate(ctx, state, gate, golden) {
   const p = screenPos(state, gate, state.dist);
   if (!p) return;
-  const rx = golden ? 47 : 39, ry = golden ? 124 : 106;
+  const rx = golden ? 53 : 44, ry = golden ? 136 : 118;
   ctx.save();
   ctx.strokeStyle = golden ? '#ffd24d' : PALETTE.pink;
-  ctx.lineWidth = golden ? 11 : 9;
+  ctx.lineWidth = golden ? 13 : 11;
   ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.setLineDash([10, 8]);
@@ -164,8 +164,8 @@ function drawGate(ctx, state, gate, golden) {
 
 export function drawCity(ctx, state) {
   drawSky(ctx, state);
-  drawTowerLayer(ctx, state, { parallax: 0.22, spacing: 118, gap: 16, baseY: 640, minH: 190, maxH: 360, cell: 15, alpha: 0.34, skip: 0.16, bob: 2.6, seed: 11, detail: false });
-  drawTowerLayer(ctx, state, { parallax: 0.5, spacing: 152, gap: 20, baseY: 668, minH: 230, maxH: 440, cell: 18, alpha: 0.62, skip: 0.08, bob: 2, seed: 47, detail: true });
+  drawTowerLayer(ctx, state, { parallax: 0.22, spacing: 118, gap: 16, baseY: 640, minH: 190, maxH: 360, cell: 15, alpha: 0.34, skip: 0.11, bob: 2.6, seed: 11, detail: false });
+  drawTowerLayer(ctx, state, { parallax: 0.5, spacing: 152, gap: 20, baseY: 668, minH: 230, maxH: 440, cell: 18, alpha: 0.62, skip: 0.05, bob: 2, seed: 47, detail: true });
   // Pathway from the plane through the next gates.
   const ahead = state.route.gates.filter((g) => g.hit === null && g.dist > state.dist).slice(0, 4);
   const pts = [{ x: PLANE_X + 70, y: screenY(state.plane.y) }];
@@ -176,7 +176,7 @@ export function drawCity(ctx, state) {
   state.route.letters.forEach((l) => {
     if (l.taken) return;
     const p = screenPos(state, l, state.dist); if (!p) return;
-    glyph(ctx, l.star ? '*' : '@', p.x, p.y, 42, l.star ? '#ffd24d' : PALETTE.ivory, 0.95, l.dist, state.time, 4);
+    glyph(ctx, l.star ? '*' : '@', p.x, p.y, 50, l.star ? '#ffd24d' : PALETTE.ivory, 0.95, l.dist, state.time, 4);
   });
   state.route.hazards.forEach((hz) => {
     if (hz.done) return;
@@ -201,8 +201,8 @@ export function drawCity(ctx, state) {
 export function drawMatrix(ctx, state) {
   ctx.fillStyle = '#020a03'; ctx.fillRect(0, 0, W, H);
   // Character rain, sparse in the flight band, denser above and below.
-  for (let col = 0; col < 72; col++) {
-    const x = col * 18 + 8;
+  for (let col = 0; col < 80; col++) {
+    const x = col * 16 + 8;
     const speed = 140 + hash(col) * 260;
     for (let i = 0; i < 15; i++) {
       const y = ((hash(col * 7 + i) * H + state.time * speed + i * 51) % (H + 60)) - 30;
@@ -213,8 +213,8 @@ export function drawMatrix(ctx, state) {
     }
   }
   const mState = { ...state, dist: state.matrixDist };
-  drawTowerLayer(ctx, mState, { parallax: 0.3, spacing: 132, gap: 18, baseY: 648, minH: 220, maxH: 420, cell: 16, alpha: 0.4, skip: 0.13, bob: 1.6, seed: 19, detail: false, matrix: true });
-  drawTowerLayer(ctx, mState, { parallax: 0.62, spacing: 168, gap: 24, baseY: 686, minH: 180, maxH: 380, cell: 19, alpha: 0.66, skip: 0.08, bob: 1.4, seed: 59, detail: true, matrix: true });
+  drawTowerLayer(ctx, mState, { parallax: 0.3, spacing: 132, gap: 18, baseY: 648, minH: 220, maxH: 420, cell: 16, alpha: 0.4, skip: 0.09, bob: 1.6, seed: 19, detail: false, matrix: true });
+  drawTowerLayer(ctx, mState, { parallax: 0.62, spacing: 168, gap: 24, baseY: 686, minH: 180, maxH: 380, cell: 19, alpha: 0.66, skip: 0.05, bob: 1.4, seed: 59, detail: true, matrix: true });
   const ahead = state.orbs.filter((o) => !o.glitch && !o.taken && !o.passed && o.dist > state.matrixDist).slice(0, 7);
   const pts = [{ x: PLANE_X + 80, y: screenY(state.plane.y) }];
   ahead.forEach((o) => { const p = screenPos(state, o, state.matrixDist); if (p) pts.push(p); });
@@ -233,7 +233,7 @@ export function drawMatrix(ctx, state) {
     ctx.save();
     ctx.shadowBlur = 20; ctx.shadowColor = orb.glitch ? PALETTE.red : '#ffd24d';
     ctx.fillStyle = orb.glitch ? PALETTE.red : '#ffd24d';
-    ctx.beginPath(); ctx.arc(p.x, p.y, orb.glitch ? 16 : 22, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, orb.glitch ? 15 : 26, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff8dc';
     ctx.beginPath(); ctx.arc(p.x - 5, p.y - 5, 6.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();

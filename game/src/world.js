@@ -6,16 +6,16 @@ export function buildRoute() {
   const rnd = seeded(20261220);
   const gates = [];
   let gy = 0;
-  for (let d = 130, i = 0; d < ROUTE_METRES - 60; d += 104 + rnd() * 28, i++) {
-    gy = Math.max(-0.48, Math.min(0.48, gy + (rnd() * 2 - 1) * 0.5));
+  for (let d = 110, i = 0; d < ROUTE_METRES - 60; d += 96 + rnd() * 24, i++) {
+    gy = Math.max(-0.42, Math.min(0.42, gy + (rnd() * 2 - 1) * 0.42));
     gates.push({ dist: d, y: gy, hit: null, id: i });
   }
   const letters = [];
-  for (let d = 180; d < ROUTE_METRES - 80; d += 150 + rnd() * 80) {
-    letters.push({ dist: d, y: (rnd() * 2 - 1) * 0.5, taken: false, star: rnd() < 0.38 });
+  for (let d = 150; d < ROUTE_METRES - 80; d += 125 + rnd() * 65) {
+    letters.push({ dist: d, y: (rnd() * 2 - 1) * 0.5, taken: false, star: rnd() < 0.46 });
   }
   const hazards = [];
-  for (let d = 520; d < ROUTE_METRES - 100; d += 360 + rnd() * 240) {
+  for (let d = 640; d < ROUTE_METRES - 100; d += 430 + rnd() * 260) {
     hazards.push({ dist: d, y: (rnd() * 2 - 1) * 0.66, kind: rnd() < 0.5 ? 'antenna' : 'laundry', done: false });
   }
   const rings = GOLD_RINGS.map((dist) => ({ dist, y: 0, used: false }));

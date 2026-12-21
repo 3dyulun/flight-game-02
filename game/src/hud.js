@@ -60,10 +60,10 @@ export function drawHud(ctx, state) {
     panel(ctx, W / 2 - 330, 118, 660, 64, 0.8);
     text(ctx, state.banner, W / 2, 160, 34, PALETTE.amber, 'center');
   }
-  if (state.dist < 720 && state.mode === 'city') {
-    panel(ctx, W / 2 - 420, H - 184, 840, 72, 0.82);
-    text(ctx, 'HOLD to climb, release to glide, drag to steer, follow the gold dots', W / 2, H - 140, 22, PALETTE.ivory, 'center');
-    text(ctx, 'Thread the big gates for combo and fever, golden ring opens Matrix', W / 2, H - 112, 20, '#ffd24d', 'center');
+  if (state.dist < 860 && state.mode === 'city') {
+    panel(ctx, W / 2 - 460, H - 190, 920, 78, 0.86);
+    text(ctx, 'HOLD to climb, release to glide, drag to steer, follow the gold dots', W / 2, H - 142, 22, PALETTE.ivory, 'center');
+    text(ctx, 'Thread the big gates for combo and fever, golden ring opens Matrix', W / 2, H - 114, 20, '#ffd24d', 'center');
   }
   if (state.speechT > 0) {
     const left = state.speechSide < 0;

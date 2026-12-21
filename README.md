@@ -19,7 +19,11 @@ exactly 20 seconds you chain glowing orbs. Every unbroken collect raises the
 chain multiplier, so longer chains pay far more. Missing an orb, touching a
 red glitch orb or hitting an obstacle resets the chain with no heart loss.
 
-V2 polish makes the first flight friendlier and richer, a bigger plane,
+V3 polish makes the final flight bigger and friendlier still, a larger
+plane, larger gates and golden ring, a thicker pathway, a gentler opening,
+more mail and star rewards, later and sparser hazards, denser ASCII and
+a longer tutorial. Matrix orbs are larger with a more forgiving collect
+line, while glitch orbs and obstacles are easier to dodge. V2 polish makes the first flight friendlier and richer, a bigger plane,
 bigger gates and pathway dots, a gentler opening speed, more mail and star
 rewards, fewer hazards, denser ASCII towers and signs, and a longer tutorial.
 The Matrix chain keeps its high-rises, obstacles and clear pathway, with
